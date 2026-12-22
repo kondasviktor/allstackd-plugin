@@ -26,7 +26,7 @@ Create a **SaaS** product (contract or subscriptions — pick **one** entitlemen
 Recommended for v1:
 
 - [ ] SaaS contract with monthly dimensions matching Portfolio / Studio / Agency
-- [ ] Free trial dimension aligned with “trial starts at first active AWS connection” if Marketplace allows; otherwise document the difference on the product page
+- [ ] Free trial dimension aligned with our trial (7 days, card required, starts at checkout) if Marketplace allows; otherwise document the difference on the product page
 
 ## Fulfillment
 
