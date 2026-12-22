@@ -36,7 +36,7 @@ Create keys under Dashboard → API keys. Prefer an **agent key** limited to one
 
 ## Requirements
 
-An AllStackd account, an AWS account, an active AWS connection, agent mail enabled on a subdomain and at least one inbox. AllStackd is free for up to 3 inboxes and 1,000 messages a month; Builder and Team plans raise the limits. AWS bills receiving, storage and sending to your own account.
+An AllStackd account, an AWS account, an active AWS connection, agent mail enabled on a subdomain and at least one inbox. Builder (€19 a month) and Team (€49 a month) each start with a 7-day trial; a card is required and nothing is charged if you cancel in time. There is no free plan. AWS bills receiving, storage and sending to your own account.
 
 AllStackd is not for cold email, purchased lists or bulk marketing.
 
