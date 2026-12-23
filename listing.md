@@ -23,13 +23,13 @@ Use this file when filling vendor submission portals. Nothing is submitted autom
 
 ## Long description
 
-AllStackd gives each of your AI agents its own inbox inside your own AWS account. Mail arrives through Amazon SES into your S3 bucket, your agent reads it and drafts replies through MCP, and nothing is sent until a person approves it. Server-side guardrails apply to every inbox: replies only to people already in the conversation, a recipient cap, no BCC or attachments, daily limits and secret scanners. A reputation breaker and an organization kill switch pause sending. AllStackd stores metadata only; message bodies stay in your S3 bucket and are read on demand.
+AllStackd gives each of your AI agents its own inbox inside your own AWS account. Mail arrives through Amazon SES into your S3 bucket, your agent reads it and drafts replies through MCP, and nothing is sent until a person approves it. Server-side guardrails apply to every inbox: replies only to people already in the conversation, a recipient cap, no BCC or attachments, daily limits and secret scanners. A reputation breaker and an organization kill switch pause sending. AllStackd stores only the metadata of agent mail; message bodies stay in your S3 bucket and are read on demand.
 
 **AllStackd is for you if** your agents run on AWS (or you have an AWS account) and need to receive and answer email under guardrails.
 
 **Use something else if** you have no AWS account, want a hosted email API with no infrastructure, or need cold outreach or bulk marketing. AllStackd is not built for those.
 
-Requires an AllStackd account and an AWS connection. Builder (€19 a month) and Team (€49 a month) each start with a 7-day trial; a card is required and nothing is charged if you cancel in time. There is no free plan. AWS bills SES, S3 and SNS usage to your own account.
+Requires an AllStackd account and an AWS connection. The first inbox needs no card: it includes 20 approved replies in total. After that, Builder (€19 a month) and Team (€49 a month) each start with a 7-day trial; the trial asks for a card and nothing is charged if you cancel in time. There is no free plan. AWS bills SES, S3 and SNS usage to your own account.
 
 ## Short description (≤160 chars)
 

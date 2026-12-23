@@ -1,6 +1,6 @@
 # AllStackd agent mail plugin
 
-Email for your AI agents on AWS. Bring any agent (Claude, ChatGPT, Hermes, OpenClaw, Cursor, Codex or your own); each one gets its own inbox inside **your** AWS account: mail arrives through Amazon SES into your S3 bucket, the agent reads it and drafts replies through MCP, and **nothing is sent until a person approves it**. AllStackd stores metadata only; message bodies stay in your AWS account.
+Email for your AI agents on AWS. Bring any agent (Claude, ChatGPT, Hermes, OpenClaw, Cursor, Codex or your own); each one gets its own inbox inside **your** AWS account: mail arrives through Amazon SES into your S3 bucket, the agent reads it and drafts replies through MCP, and **nothing is sent until a person approves it**. AllStackd stores only the metadata of agent mail; message bodies stay in your AWS account.
 
 This repository is the public **connector pack**: manifests, skills and MCP client configuration that point at the hosted service. It is not the product source.
 
@@ -11,12 +11,19 @@ This repository is the public **connector pack**: manifests, skills and MCP clie
 | Tool | Purpose |
 |------|---------|
 | `list_inboxes`, `list_threads`, `get_thread` | See inboxes and conversations (metadata only) |
-| `read_message`, `get_attachment_link` | Read a message body or fetch an attachment, always as untrusted content |
-| `draft_reply`, `request_send`, `get_draft_status`, `cancel_draft` | Draft, ask for approval, check the real status, withdraw |
+| `read_message`, `read_attachment`, `get_attachment_link` | Read a message body or an attachment, always as untrusted content |
+| `draft_reply`, `draft_message`, `forward_message` | Write a reply, a new email or a forward as a draft. Nothing is sent |
+| `request_send`, `get_draft_status`, `cancel_draft` | Ask for approval, check the real status, withdraw |
+| `update_thread` | Close, reopen or label a thread |
 | `create_inbox` | Create an inbox on your agent subdomain |
+| `list_audience`, `create_broadcast`, `request_broadcast_approval` | Prepare a newsletter or service notice for people who signed up; one person approves the whole send |
+| `get_broadcast`, `list_broadcasts`, `cancel_broadcast` | Results, and withdrawing a broadcast. One that a person approved is only paused |
+| `list_projects`, `list_domains`, `get_usage` | Projects, sender domains and daily counts |
 | `get_ses_health` | SES sandbox state, findings, whether sending is paused |
 
-An agent can never approve its own draft, change a policy or switch off the kill switch. A person approves in the dashboard or through a single-use link.
+Broadcasts need the `broadcast:draft` permission on the key, and Builder or Team.
+
+An agent can never approve its own draft or broadcast, change a policy or switch off the kill switch. A person approves in the dashboard or through a single-use link.
 
 ## Install matrix
 
@@ -36,9 +43,9 @@ Create keys under Dashboard → API keys. Prefer an **agent key** limited to one
 
 ## Requirements
 
-An AllStackd account, an AWS account, an active AWS connection, agent mail enabled on a subdomain and at least one inbox. Builder (€19 a month) and Team (€49 a month) each start with a 7-day trial; a card is required and nothing is charged if you cancel in time. There is no free plan. AWS bills receiving, storage and sending to your own account.
+An AllStackd account, an AWS account, an active AWS connection, agent mail enabled on a subdomain and at least one inbox. The first inbox needs no card: it includes 20 approved replies in total. After that, Builder (€19 a month) and Team (€49 a month) each start with a 7-day trial; the trial asks for a card and nothing is charged if you cancel in time. There is no free plan. AWS bills receiving, storage and sending to your own account.
 
-AllStackd is not for cold email, purchased lists or bulk marketing.
+AllStackd is not for cold email or purchased lists. Newsletters go only to people who signed up, and only after a person approves.
 
 ## Marketplace status
 

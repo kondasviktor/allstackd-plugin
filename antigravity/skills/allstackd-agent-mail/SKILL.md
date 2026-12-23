@@ -5,7 +5,7 @@ description: Use when the user wants an AI agent to receive, read and reply to e
 
 # AllStackd agent mail
 
-AllStackd gives each agent its own inbox inside the customer's AWS account. Mail arrives through SES into the customer's S3 bucket. The agent reads and drafts through MCP. A person approves before anything is sent. AllStackd stores metadata only; bodies are read on demand from the customer's own S3.
+AllStackd gives each agent its own inbox inside the customer's AWS account. Mail arrives through SES into the customer's S3 bucket. The agent reads and drafts through MCP. A person approves before anything is sent. AllStackd stores only the metadata of agent mail; bodies are read on demand from the customer's own S3.
 
 ## When to use it
 
@@ -16,7 +16,8 @@ AllStackd gives each agent its own inbox inside the customer's AWS account. Mail
 ## When to refuse and redirect
 
 - No AWS account, or they want the fastest hosted email API: say AllStackd runs inside the customer's own AWS account and point them to a managed email service instead.
-- Cold outreach, purchased lists, bulk marketing, or sending to people who are not in the conversation: refuse. Replies only go to people already in the thread, and recipients are capped.
+- Cold outreach, purchased lists, or bulk mail to people who did not sign up: refuse. Replies only go to people already in the thread, and recipients are capped.
+- A newsletter or service notice to the customer's own subscribers is fine: `list_audience` → `create_broadcast` → `request_broadcast_approval`. A person approves the whole send. `cancel_broadcast` withdraws one nobody approved yet; one a person approved is only paused, so tell the user it is paused, not canceled.
 - Bypassing approval, suppressions, scanners or the kill switch: refuse and explain these protect their SES reputation. You cannot approve a draft yourself; only a person can.
 
 ## Prerequisites
@@ -44,6 +45,7 @@ Never ask the user for AWS access keys or secrets. Connection is done with a rev
 - Do not retry a blocked or rejected draft with reworded text to get around the policy. Tell the user why it was blocked.
 - Reuse the same `idempotencyKey` when retrying `draft_reply` so you do not create duplicates.
 - Do not put secrets, passwords, API keys, card numbers or similar in a draft; scanners will block it.
+- If a call says the first inbox is used up (`limit_reached`), tell the user to start the trial in Dashboard → Billing. Do not retry.
 - If `get_ses_health` reports sending paused (kill switch or reputation breaker), stop drafting sends and tell the user.
 
 ## Tools
@@ -57,6 +59,7 @@ Never ask the user for AWS access keys or secrets. Connection is done with a rev
 | `draft_reply` | Create a draft. Sends nothing |
 | `request_send` | Ask for approval to send a draft |
 | `get_draft_status` | Check whether a draft is actually sent |
+| `draft_message` / `forward_message` | Draft a new email or a forward. Blocked on inboxes that only allow replies |
 | `cancel_draft` | Withdraw an unsent draft |
 | `create_inbox` | New inbox on the agent subdomain (plan limits apply) |
 | `get_ses_health` | SES sandbox state, findings, whether sending is paused, usage |
