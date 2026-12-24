@@ -44,7 +44,7 @@
           "Draft a reply to the latest thread in support@ for my approval",
           "Show my SES health"
         ],
-        "brandColor": "#0F766E",
+        "brandColor": "#111316",
         "brandColorDark": "#D8FF59",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/logo.png",
