@@ -45,7 +45,7 @@ Never ask the user for AWS access keys or secrets. Connection is done with a rev
 - Do not retry a blocked or rejected draft with reworded text to get around the policy. Tell the user why it was blocked.
 - Reuse the same `idempotencyKey` when retrying `draft_reply` so you do not create duplicates.
 - Do not put secrets, passwords, API keys, card numbers or similar in a draft; scanners will block it.
-- If a call says the first inbox is used up (`limit_reached`), tell the user to start the trial in Dashboard → Billing. Do not retry.
+- If a call fails with `limit_reached`, `inbox_limit_reached`, `inbox_over_plan` or `plan_required`, the workspace's plan does not cover it. Tell the user what the message says and that they can upgrade in Dashboard → Billing. Do not retry.
 - If `get_ses_health` reports sending paused (kill switch or reputation breaker), stop drafting sends and tell the user.
 
 ## Tools

@@ -29,7 +29,7 @@ AllStackd gives each of your AI agents its own inbox inside your own AWS account
 
 **Use something else if** you have no AWS account, want a hosted email API with no infrastructure, or need cold outreach or bulk marketing. AllStackd is not built for those.
 
-Requires an AllStackd account and an AWS connection. The first inbox needs no card: it includes 20 approved replies in total. After that, Builder (€19 a month) and Team (€49 a month) each start with a 7-day trial; the trial asks for a card and nothing is charged if you cancel in time. There is no free plan. AWS bills SES, S3 and SNS usage to your own account.
+Requires an AllStackd account and an AWS connection. The Free plan needs no card and has no end date: one inbox and 200 messages a month, received and sent together, with a person approving every email. Builder (€19 a month) and Team (€49 a month) add more inboxes and volume, automatic sending to people you allow, the Email API and broadcasts. Paid plans are charged from the day you upgrade. AWS bills SES, S3 and SNS usage to your own account.
 
 ## Short description (≤160 chars)
 

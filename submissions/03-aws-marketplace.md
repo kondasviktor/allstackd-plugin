@@ -10,7 +10,7 @@
 - **Short:** Email for AI agents on AWS: per-agent inboxes in your own SES/S3 with human approval.  
 - **Long:** Use copy from `../listing.md`. Repeat: customers pay Amazon for delivery; AllStackd is the ops layer. Link CloudFormation / AWS connect docs.  
 - **Categories:** Developer Tools / Business Applications (confirm in seller console)  
-- **Pricing dimensions:** Portfolio (€9), Studio (€29 hero), Agency (€79) — map to Marketplace contract dimensions in the currency AWS requires at listing time.
+- **Pricing dimensions:** Builder (€19), Team (€49) — map to Marketplace contract dimensions in the currency AWS requires at listing time.
 
 ## Seller registration
 
@@ -25,8 +25,8 @@ Create a **SaaS** product (contract or subscriptions — pick **one** entitlemen
 
 Recommended for v1:
 
-- [ ] SaaS contract with monthly dimensions matching Portfolio / Studio / Agency
-- [ ] Free trial dimension aligned with our trial (7 days, card required, starts at checkout) if Marketplace allows; otherwise document the difference on the product page
+- [ ] SaaS contract with monthly dimensions matching Builder / Team
+- [ ] No free trial dimension: people try AllStackd on the Free plan at allstackd.com. Say so on the product page
 
 ## Fulfillment
 

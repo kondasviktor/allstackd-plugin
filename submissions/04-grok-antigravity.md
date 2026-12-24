@@ -103,4 +103,4 @@ Same description from `listing.md`:
 - [ ] Glama — https://glama.ai/mcp/servers
 - [ ] mcp.so — submit form in nav
 
-These improve discovery; they are not Studio revenue channels.
+These improve discovery; they are not paid-plan revenue channels.
