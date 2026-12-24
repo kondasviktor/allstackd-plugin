@@ -1,6 +1,6 @@
 # Cursor Marketplace + cursor.directory
 
-**Status:** Ready after production (allstackd.com live, Stripe Studio checkout, AWS connect works, privacy page public).
+**Status:** Ready after production (allstackd.com live, Stripe checkout, AWS connect works, privacy page public).
 
 **Bundle:** Parent directory of this file (`distribution/allstackd-plugin/`).
 

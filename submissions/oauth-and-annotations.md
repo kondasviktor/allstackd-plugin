@@ -56,7 +56,7 @@ No extra paid auth product. Clerk is the OAuth authorization server for MCP clie
 Dedicated AllStackd organization for vendor reviewers:
 
 - [ ] Org name: `AllStackd Directory Review` (or similar)
-- [ ] Stripe trial or Studio plan active
+- [ ] Builder or Team plan active
 - [ ] One AWS connection in Control (dogfood account)
 - [ ] One verified sender domain
 - [ ] One published template alias `welcome`
